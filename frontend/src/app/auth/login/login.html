@@ -1,0 +1,56 @@
+<div class="login-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        {{ isRegisterMode ? 'Registrar Usuario' : 'Iniciar Sesión' }}
+      </mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        
+        <mat-form-field appearance="fill">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="prueba@psinet.com">
+          <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+            El email es requerido
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+            Formato de email inválido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Contraseña</mat-label>
+          <input matInput formControlName="password" type="password">
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+            La contraseña es requerida
+          </mat-error>
+        </mat-form-field>
+
+        <div *ngIf="loginError && !isRegisterMode" class="login-error">
+          Email o contraseña incorrectos.
+        </div>
+
+        <div *ngIf="registerSuccess" class="register-success">
+          ¡Usuario registrado! Por favor, inicia sesión.
+        </div>
+        
+        <div *ngIf="registerError && isRegisterMode" class="login-error">
+          {{ registerError }}
+        </div>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid">
+          {{ isRegisterMode ? 'Crear Cuenta' : 'Ingresar' }}
+        </button>
+
+        <div class="toggle-link">
+          <a (click)="toggleMode()">
+            {{ isRegisterMode ? '¿Ya tienes una cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate' }}
+          </a>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

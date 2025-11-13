@@ -1,0 +1,17 @@
+<mat-toolbar color="primary">
+  <span>Prueba Técnica - Psinet</span>
+
+  <span class="spacer"></span>
+
+  <a mat-button 
+     routerLink="/login" 
+     *ngIf="!authService.isLoggedIn()">
+    Login
+  </a>
+
+  <button mat-button 
+          (click)="authService.logout()" 
+          *ngIf="authService.isLoggedIn()">
+    Cerrar Sesión
+  </button>
+</mat-toolbar>
